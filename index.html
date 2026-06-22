@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=DynaPuff:wght@400..700&family=Piedra&family=Special+Elite&family=Syne+Mono&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<style>
+body {
+align-items: center;
+font-family: "Chelsea Market";
+    background-color: rgb(152, 0, 169);
+}
+h1{ 
+    font-size: 100px;
+    margin-top: 10px;
+    text-align: center;
+    color: rgb(136, 0, 255);
+    -webkit-text-stroke: 1px;
+    -webkit-text-stroke-color: black;
+}
+#message {
+    text-align: center;
+    font-size: 50px;
+    font-family: inherit;
+    color: rgb(136, 0, 255);
+    -webkit-text-stroke: 3px;
+    -webkit-text-stroke-color: black;
+    
+}
+#New {
+        text-align: center;
+    margin-top: 100px;
+    font-size: 50px;
+    font-family: inherit;
+    color: rgb(136, 0, 255);
+    -webkit-text-stroke: 3px;
+    -webkit-text-stroke-color: black;
+}
+#GUESS {
+    font-family: inherit;
+    font-size: 50px;
+    border-radius: 7px;
+    text-align: center;
+    display: block;
+    margin: 0 auto;
+    margin-top: 100px;
+    width: 600px;
+    color: rgb(115, 0, 255);
+    background-color: rgb(174, 0, 255);
+    outline: none;
+}
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    border-radius: 10px;
+}
+#Check, #game {
+    border-radius: 7px;
+    font-size: 40px;
+    font-family: inherit;
+    background-color: rgb(174, 0, 255);
+    -webkit-text-stroke: 1px;
+    -webkit-text-stroke-color: black;
+    transition: transform 0.1s ease;
+    transform: scale(1);
+    color: rgba(51, 0, 255, 0.523);
+}
+#Check:hover, #game:hover {
+    transform: scale(1.1);
+}
+#Check:active, #game:active {
+    transform: scale(.9);
+}
+
+</style>
+</head>
+<body>
+<h1>GUESS THE NUMBER</h1>
+<p id="message">Press new game to start</p>
+<p id="New">Press new game to start</p>
+<input type="number" id="GUESS" min="1" max="100" placeholder="1-100" autocomplete="off" ></input>
+<div class="buttons">
+<button id="Check" onclick="Check()">Check</button>
+<button id="game" onclick="newgame()">New game</button>
+</div>
+<script>
+
+
+let TimeoutID;
+let number;
+const NewNumber = document.getElementById("New")
+document.getElementById("GUESS").addEventListener("input", function() {
+if (this.value >100) {
+this.value = 100
+}if (this.value < 1) {
+    this.value = ""
+}
+});
+function Timeout() {
+    clearTimeout(TimeoutID)
+TimeoutID = setTimeout(() => {
+        document.getElementById("message").style.opacity = 0
+    }, 1000);
+}
+function newgame() {
+    NewNumber.style.opacity = 1
+    number = Math.floor(Math.random() * 100)
+    console.log(number)
+    NewNumber.textContent = "Number has been changed"
+    setTimeout(() => {
+NewNumber.style.opacity = 0
+},1000)
+    document.getElementById("message").style.opacity = 0
+}
+function Check() {
+    const guess = document.getElementById("GUESS").value;
+    document.getElementById("message").style.opacity = 1
+if (guess > number) {
+document.getElementById("message").textContent = "lower"
+Timeout()
+} else if (guess < number) {
+    document.getElementById("message").textContent = "higher"
+Timeout()
+
+} else if (guess == number) {
+document.getElementById("message").textContent = "Correct!"
+Timeout()
+}
+}
+</script>
+</body>
+</html>
